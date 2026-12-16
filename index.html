@@ -1,0 +1,1142 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Samad Khan | Director of Technical Program Management & Enterprise Delivery</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;0,6..72,700;1,6..72,500&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            serif: ['Newsreader', 'Georgia', 'serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            ivory: '#FAF9F6',
+            stoneSurface: '#F3F1EC',
+            navyInk: '#0F172A',
+            obsidian: '#090D16',
+            slateCard: '#111827',
+          }
+        }
+      }
+    }
+  </script>
+</head>
+<body class="bg-ivory text-navyInk dark:bg-obsidian dark:text-slate-100 font-sans antialiased transition-colors duration-300 selection:bg-emerald-500/20 selection:text-emerald-900 dark:selection:text-emerald-200">
+
+  <!-- Toast Notification Container -->
+  <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+  <!-- Top Navigation Bar -->
+  <header class="sticky top-0 z-40 backdrop-blur-md bg-ivory/90 dark:bg-obsidian/90 border-b border-stone-200 dark:border-slate-800">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16">
+        <!-- Brand / Monogram -->
+        <a href="#" class="flex items-center gap-3 group">
+          <div class="w-9 h-9 rounded-lg bg-slate-900 dark:bg-emerald-600 flex items-center justify-center text-ivory font-serif font-bold text-base shadow-sm">
+            SK
+          </div>
+          <div>
+            <span class="font-bold tracking-tight text-slate-900 dark:text-white block leading-none">Samad Khan</span>
+            <span class="font-mono text-[10px] text-emerald-700 dark:text-emerald-400 tracking-wider uppercase">Director of TPM &amp; Delivery</span>
+          </div>
+        </a>
+
+        <!-- Desktop Navigation Links -->
+        <nav class="hidden md:flex items-center gap-7 text-sm font-medium text-slate-600 dark:text-slate-300">
+          <a href="#impact" class="hover:text-emerald-700 dark:hover:text-emerald-400 transition-colors">Executive Impact</a>
+          <a href="#case-studies" class="hover:text-emerald-700 dark:hover:text-emerald-400 transition-colors">Case Studies</a>
+          <a href="#experience" class="hover:text-emerald-700 dark:hover:text-emerald-400 transition-colors">20-Yr Timeline</a>
+          <a href="#capabilities" class="hover:text-emerald-700 dark:hover:text-emerald-400 transition-colors">Capabilities</a>
+          <a href="#credentials" class="hover:text-emerald-700 dark:hover:text-emerald-400 transition-colors">Credentials</a>
+        </nav>
+
+        <!-- Action Controls -->
+        <div class="flex items-center gap-2 sm:gap-3">
+          <!-- Review / Edit Mode Toggle -->
+          <button id="edit-mode-btn" onclick="toggleEditMode()" title="Enable inline text editing to review & refine case studies" class="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-mono font-medium border border-stone-300 dark:border-slate-700 bg-white dark:bg-slate-800/70 text-slate-700 dark:text-slate-300 hover:border-emerald-600 transition-all">
+            <span id="edit-dot" class="w-2 h-2 rounded-full bg-stone-400"></span>
+            <span id="edit-label">Review Mode: Off</span>
+          </button>
+
+          <!-- Theme Toggle -->
+          <button onclick="toggleTheme()" aria-label="Toggle Light/Dark Theme" class="p-2 rounded-lg border border-stone-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 hover:border-emerald-600 transition-all">
+            <svg class="w-4 h-4 hidden dark:block text-amber-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" />
+            </svg>
+            <svg class="w-4 h-4 block dark:hidden text-slate-800" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" />
+            </svg>
+          </button>
+
+          <!-- Executive Brief Modal Trigger -->
+          <button onclick="openContactModal()" class="px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold bg-slate-900 hover:bg-slate-800 dark:bg-emerald-600 dark:hover:bg-emerald-500 text-white shadow-sm transition-all">
+            Executive Brief
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Edit Mode Banner (Hidden by default) -->
+  <div id="edit-banner" class="hidden bg-amber-500/15 border-b border-amber-500/30 text-amber-900 dark:text-amber-200 px-4 py-2.5 text-xs sm:text-sm">
+    <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2">
+      <div class="flex items-center gap-2">
+        <span class="font-mono font-bold uppercase px-1.5 py-0.5 rounded bg-amber-500/20 text-amber-800 dark:text-amber-300 text-[11px]">Author Review Active</span>
+        <span>Click directly on any Case Study title, context, or outcome below to refine text in real time.</span>
+      </div>
+      <button onclick="exportEditedCaseStudies()" class="px-3 py-1 rounded-md bg-amber-600 text-white font-semibold text-xs hover:bg-amber-500 transition-colors">
+        Copy Updated Case Studies
+      </button>
+    </div>
+  </div>
+
+  <main>
+    <!-- 1. HERO SECTION -->
+    <section class="relative overflow-hidden pt-12 pb-16 sm:pt-20 sm:pb-24 border-b border-stone-200 dark:border-slate-800">
+      <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+          <!-- Left Column: Executive Positioning -->
+          <div class="lg:col-span-8 space-y-6">
+            <div class="inline-flex flex-wrap items-center gap-2 px-3.5 py-1.5 rounded-full bg-emerald-900/5 dark:bg-emerald-500/10 border border-emerald-700/20 dark:border-emerald-500/30 text-emerald-800 dark:text-emerald-300 font-mono text-xs">
+              <span class="w-2 h-2 rounded-full bg-emerald-600 dark:bg-emerald-400"></span>
+              <span>DIRECTOR OF TECHNICAL PROGRAM MANAGEMENT &amp; ENTERPRISE DELIVERY</span>
+              <span class="text-stone-400 dark:text-slate-600">|</span>
+              <span>TORONTO, ON, CANADA</span>
+            </div>
+
+            <h1 class="font-serif text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-slate-900 dark:text-white leading-[1.08]">
+              Samad Khan
+            </h1>
+
+            <p class="text-xl sm:text-2xl font-semibold text-slate-800 dark:text-slate-200 leading-snug">
+              Director of Technical Program Management &amp; Enterprise Delivery
+              <span class="block text-base sm:text-lg font-normal text-emerald-800 dark:text-emerald-400 mt-1">
+                Cloud Transformation • Multi-Million-Dollar PMO Governance • FinOps &amp; AI-Native Operations
+              </span>
+            </p>
+
+            <p class="text-base sm:text-lg text-slate-600 dark:text-slate-300 max-w-3xl leading-relaxed">
+              Executive technology delivery leader with <strong class="text-slate-900 dark:text-white font-semibold">20+ years of experience</strong> directing enterprise transformation initiatives across <strong class="text-slate-900 dark:text-white font-semibold">financial services, telecommunications, and digital media</strong>. Proven track record governing multi-million-dollar portfolios (<span class="font-mono text-sm font-semibold text-emerald-800 dark:text-emerald-400">$10M+ combined value</span> with <span class="font-mono text-sm font-semibold text-emerald-800 dark:text-emerald-400">100% margin adherence</span>), building high-performing global engineering &amp; operations organizations (<span class="font-mono text-sm font-semibold text-emerald-800 dark:text-emerald-400">27 members, 90 Team eNPS</span>), and deploying AI-native automation across AWS and GCP.
+            </p>
+
+            <!-- Primary Executive CTAs (No Phone Number, No Downloadable Resume Link) -->
+            <div class="flex flex-wrap items-center gap-3 pt-2">
+              <a href="#case-studies" class="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-slate-900 hover:bg-slate-800 dark:bg-emerald-600 dark:hover:bg-emerald-500 text-white text-sm font-semibold shadow-sm transition-all">
+                <span>Explore Case Studies</span>
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
+              </a>
+
+              <button onclick="openContactModal()" class="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-white dark:bg-slateCard border border-stone-300 dark:border-slate-700 hover:border-emerald-600 text-slate-900 dark:text-white text-sm font-semibold transition-all shadow-sm">
+                <svg class="w-4 h-4 text-emerald-700 dark:text-emerald-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
+                <span>View Executive Brief</span>
+              </button>
+
+              <a href="#contact" class="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-stoneSurface dark:bg-slate-800/80 border border-stone-300 dark:border-slate-700 hover:border-emerald-600 text-slate-800 dark:text-slate-200 text-sm font-semibold transition-all">
+                <span>Get in Touch</span>
+              </a>
+            </div>
+
+            <!-- Direct Verified Contact Strip (Email + LinkedIn + Location only) -->
+            <div class="flex flex-wrap items-center gap-3 pt-2 text-xs sm:text-sm">
+              <div class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white dark:bg-slateCard border border-stone-200 dark:border-slate-800">
+                <a href="mailto:samadkhan4u@gmail.com" class="inline-flex items-center gap-2 text-slate-700 dark:text-slate-200 hover:text-emerald-700 dark:hover:text-emerald-400 font-medium">
+                  <svg class="w-4 h-4 text-emerald-700 dark:text-emerald-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+                  <span>samadkhan4u@gmail.com</span>
+                </a>
+                <button onclick="copyEmailAddress()" title="Copy email address" class="ml-1 px-1.5 py-0.5 rounded bg-stone-100 dark:bg-slate-800 hover:bg-emerald-500/15 text-[11px] font-mono text-slate-600 dark:text-slate-300 transition-colors">
+                  Copy
+                </button>
+              </div>
+
+              <a href="https://linkedin.com/in/khansamad" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg bg-white dark:bg-slateCard border border-stone-200 dark:border-slate-800 hover:border-emerald-600 text-slate-700 dark:text-slate-200 font-medium transition-all">
+                <svg class="w-4 h-4 text-sky-600 dark:text-sky-400" fill="currentColor" viewBox="0 0 24 24"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/></svg>
+                <span>linkedin.com/in/khansamad</span>
+              </a>
+
+              <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-stoneSurface dark:bg-slate-900 border border-stone-200 dark:border-slate-800 text-slate-600 dark:text-slate-400 font-mono text-xs">
+                <svg class="w-3.5 h-3.5 text-amber-600 dark:text-amber-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+                <span>Toronto, ON, Canada</span>
+              </span>
+            </div>
+          </div>
+
+          <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-6 sm:p-8 shadow-xl shadow-slate-200/40 dark:shadow-none">
+            <div class="flex items-center justify-between pb-4 mb-5 border-b border-slate-100 dark:border-slate-800">
+              <span class="text-xs font-mono uppercase tracking-widest text-slate-400">Executive Mandate</span>
+              <span class="px-2.5 py-0.5 rounded-md bg-brand-50 dark:bg-brand-950/60 text-brand-700 dark:text-brand-300 text-xs font-semibold">Toronto, ON • Global Scope</span>
+            </div>
+            <ul class="space-y-4">
+              <li class="flex items-start gap-3">
+                <span class="mt-1.5 w-2 h-2 rounded-full bg-emerald-600 dark:bg-amber-400 shrink-0"></span>
+                <div>
+                  <span class="font-semibold text-slate-900 dark:text-white block">Core Domain Focus</span>
+                  <span class="text-slate-600 dark:text-slate-400 text-xs">Program, Service Delivery, Infrastructure &amp; IT Operations.</span>
+                </div>
+              </li>
+              <li class="flex items-start gap-3">
+                <span class="mt-1.5 w-2 h-2 rounded-full bg-emerald-600 dark:bg-emerald-400 shrink-0"></span>
+                <div>
+                  <span class="font-semibold text-slate-900 dark:text-white block">Enterprise Portfolio &amp; P&amp;L</span>
+                  <span class="text-slate-600 dark:text-slate-400 text-xs">12 concurrent programs ($10M+ value) delivered with 100% margin adherence.</span>
+                </div>
+              </li>
+                <li class="flex items-start gap-3">
+                  <span class="mt-1.5 w-2 h-2 rounded-full bg-amber-600 dark:bg-amber-400 shrink-0"></span>
+                  <div>
+                    <span class="font-semibold text-slate-900 dark:text-white block">Global Organization Leadership</span>
+                    <span class="text-slate-600 dark:text-slate-400 text-xs">Built 27-member org across DevSecOps, Infra, NetOps, Security &amp; 24x7 Service Ops (90 Team eNPS).</span>
+                  </div>
+                </li>
+                <li class="flex items-start gap-3">
+                  <span class="mt-1.5 w-2 h-2 rounded-full bg-emerald-600 dark:bg-emerald-400 shrink-0"></span>
+                  <div>
+                    <span class="font-semibold text-slate-900 dark:text-white block">AI-Native Reliability &amp; FinOps</span>
+                    <span class="text-slate-600 dark:text-slate-400 text-xs">Custom AWS/GCP MCP server (-40% SOC effort) &amp; FinOps telemetry ($1.2M annual savings).</span>
+                  </div>
+                </li>
+                <li class="flex items-start gap-3">
+                  <span class="mt-1.5 w-2 h-2 rounded-full bg-amber-600 dark:bg-amber-400 shrink-0"></span>
+                  <div>
+                    <span class="font-semibold text-slate-900 dark:text-white block">Tier 1 Executive Escalations</span>
+                    <span class="text-slate-600 dark:text-slate-400 text-xs">Primary escalation owner across 11+ Tier 1 clients; lifted Customer eNPS from 25 to 70.</span>
+                  </div>
+                </li>
+              </ul>
+
+              <div class="pt-2 border-t border-stone-100 dark:border-slate-800 flex items-center justify-between text-xs font-mono text-slate-500 dark:text-slate-400">
+                <span>SOC 2 • ISO 27001 • GDPR • OSFI</span>
+                <span class="text-emerald-700 dark:text-emerald-400 font-semibold">20+ Yrs</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- EXECUTIVE IMPACT SCORECARD (5 Core Executive Pillars) -->
+        <div id="impact" class="mt-14 pt-10 border-t border-stone-200 dark:border-slate-800">
+          <div class="flex flex-col sm:flex-row sm:items-end justify-between mb-6 gap-2">
+            <div>
+              <span class="font-mono text-xs uppercase tracking-widest text-emerald-700 dark:text-emerald-400">Quantified Leadership Outcomes</span>
+              <h2 class="font-serif text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white">Executive Impact Scorecard</h2>
+            </div>
+            <p class="text-xs font-mono text-slate-500 dark:text-slate-400">Verified metrics across Enterprise Cloud, Telecom &amp; Financial Services</p>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
+            <!-- Metric 1 -->
+            <div class="rounded-2xl bg-white dark:bg-slateCard border border-stone-200 dark:border-slate-800 hover:border-emerald-600/60 p-5 transition-all shadow-sm flex flex-col justify-between">
+              <div>
+                <div class="flex items-center justify-between mb-2">
+                  <span class="font-mono text-[11px] uppercase tracking-wider text-slate-500 dark:text-slate-400">Portfolio &amp; P&amp;L</span>
+                  <span class="px-2 py-0.5 rounded bg-emerald-500/10 text-emerald-800 dark:text-emerald-300 font-mono text-[10px] font-semibold">100% Margin</span>
+                </div>
+                <div class="font-mono text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white">
+                  $10M+
+                </div>
+              </div>
+              <p class="mt-3 text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
+                12 concurrent enterprise programs directed with 100% margin adherence.
+              </p>
+            </div>
+
+            <!-- Metric 2 -->
+            <div class="rounded-2xl bg-white dark:bg-slateCard border border-stone-200 dark:border-slate-800 hover:border-emerald-600/60 p-5 transition-all shadow-sm flex flex-col justify-between">
+              <div>
+                <div class="flex items-center justify-between mb-2">
+                  <span class="font-mono text-[11px] uppercase tracking-wider text-slate-500 dark:text-slate-400">Cloud Cutover</span>
+                  <span class="px-2 py-0.5 rounded bg-amber-500/15 text-amber-800 dark:text-amber-300 font-mono text-[10px] font-semibold">0 Downtime</span>
+                </div>
+                <div class="font-mono text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white">
+                  ~2M Users
+                </div>
+              </div>
+              <p class="mt-3 text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
+                Active subscribers migrated to AWS &amp; GCP across 270+ live channels at 99.9%+ SLA.
+              </p>
+            </div>
+
+            <!-- Metric 3 -->
+            <div class="rounded-2xl bg-white dark:bg-slateCard border border-stone-200 dark:border-slate-800 hover:border-emerald-600/60 p-5 transition-all shadow-sm flex flex-col justify-between">
+              <div>
+                <div class="flex items-center justify-between mb-2">
+                  <span class="font-mono text-[11px] uppercase tracking-wider text-slate-500 dark:text-slate-400">FinOps &amp; Vendors</span>
+                  <span class="px-2 py-0.5 rounded bg-emerald-500/10 text-emerald-800 dark:text-emerald-300 font-mono text-[10px] font-semibold">Annual ROI</span>
+                </div>
+                <div class="font-mono text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white">
+                  $1.2M / yr
+                </div>
+              </div>
+              <p class="mt-3 text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
+                Recurring annual savings via centralized AWS/GCP FinOps &amp; MSP SLA restructuring.
+              </p>
+            </div>
+
+            <!-- Metric 4 -->
+            <div class="rounded-2xl bg-white dark:bg-slateCard border border-stone-200 dark:border-slate-800 hover:border-emerald-600/60 p-5 transition-all shadow-sm flex flex-col justify-between">
+              <div>
+                <div class="flex items-center justify-between mb-2">
+                  <span class="font-mono text-[11px] uppercase tracking-wider text-slate-500 dark:text-slate-400">Org &amp; Client NPS</span>
+                  <span class="px-2 py-0.5 rounded bg-amber-500/15 text-amber-800 dark:text-amber-300 font-mono text-[10px] font-semibold">Client 25→70</span>
+                </div>
+                <div class="font-mono text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white">
+                  90 eNPS
+                </div>
+              </div>
+              <p class="mt-3 text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
+                Highest Team eNPS in org across 27 global staff; Customer eNPS lifted from 25 to 70.
+              </p>
+            </div>
+
+            <!-- Metric 5 -->
+            <div class="rounded-2xl bg-white dark:bg-slateCard border border-stone-200 dark:border-slate-800 hover:border-emerald-600/60 p-5 transition-all shadow-sm flex flex-col justify-between">
+              <div>
+                <div class="flex items-center justify-between mb-2">
+                  <span class="font-mono text-[11px] uppercase tracking-wider text-slate-500 dark:text-slate-400">Reliability &amp; AI</span>
+                  <span class="px-2 py-0.5 rounded bg-emerald-500/10 text-emerald-800 dark:text-emerald-300 font-mono text-[10px] font-semibold">99%+ Change</span>
+                </div>
+                <div class="font-mono text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white">
+                  &lt;20m P1
+                </div>
+              </div>
+              <p class="mt-3 text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
+                P1 MTTR cut 60% (&lt;20 mins); 99%+ change success; -40% SOC effort via MCP server.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. INTERACTIVE EXECUTIVE CASE STUDIES SHOWCASE -->
+    <section id="case-studies" class="py-16 sm:py-24 border-b border-stone-200 dark:border-slate-800 bg-stoneSurface/60 dark:bg-slate-950/30">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
+          <div>
+            <span class="font-mono text-xs uppercase tracking-widest text-emerald-700 dark:text-emerald-400">Program Governance &amp; Architecture Deep-Dives</span>
+            <h2 class="font-serif text-3xl sm:text-4xl font-bold text-slate-900 dark:text-white mt-1">Executive Case Studies</h2>
+            <p class="text-sm sm:text-base text-slate-600 dark:text-slate-400 mt-2 max-w-2xl">
+              Comprehensive STAR and enterprise architecture case studies demonstrating multi-cloud transformation, AI-native operational automation, FinOps governance, and Tier 1 client turnaround.
+            </p>
+          </div>
+          <div class="flex items-center gap-2">
+            <button onclick="toggleEditMode()" class="px-3.5 py-2 rounded-xl text-xs font-mono font-medium border border-stone-300 dark:border-slate-700 bg-white dark:bg-slateCard hover:border-emerald-600 transition-colors">
+              Toggle Inline Review / Edit
+            </button>
+          </div>
+        </div>
+
+        <!-- Case Study Selector Tabs -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 mb-8" role="tablist">
+          <button onclick="selectCaseStudy(0)" id="cs-tab-0" class="cs-tab text-left p-4 rounded-2xl border-2 border-emerald-700 dark:border-emerald-500 bg-white dark:bg-slateCard shadow-sm transition-all">
+            <div class="flex items-center justify-between font-mono text-[11px] text-emerald-700 dark:text-emerald-400 mb-1">
+              <span>CASE STUDY 01</span>
+              <span>CLOUD CUTOVER</span>
+            </div>
+            <div class="font-bold text-sm text-slate-900 dark:text-white">Zero-Downtime Migration of 2M Subscribers</div>
+          </button>
+
+          <button onclick="selectCaseStudy(1)" id="cs-tab-1" class="cs-tab text-left p-4 rounded-2xl border border-stone-200 dark:border-slate-800 bg-white dark:bg-slateCard hover:border-emerald-600/50 transition-all">
+            <div class="flex items-center justify-between font-mono text-[11px] text-slate-500 dark:text-slate-400 mb-1">
+              <span>CASE STUDY 02</span>
+              <span>AI-NATIVE OPS</span>
+            </div>
+            <div class="font-bold text-sm text-slate-900 dark:text-white">Custom AWS/GCP MCP Server &amp; Automated RCA</div>
+          </button>
+
+          <button onclick="selectCaseStudy(2)" id="cs-tab-2" class="cs-tab text-left p-4 rounded-2xl border border-stone-200 dark:border-slate-800 bg-white dark:bg-slateCard hover:border-emerald-600/50 transition-all">
+            <div class="flex items-center justify-between font-mono text-[11px] text-slate-500 dark:text-slate-400 mb-1">
+              <span>CASE STUDY 03</span>
+              <span>FINOPS &amp; VENDORS</span>
+            </div>
+            <div class="font-bold text-sm text-slate-900 dark:text-white">Enterprise FinOps &amp; $1.2M Cost Optimization</div>
+          </button>
+
+          <button onclick="selectCaseStudy(3)" id="cs-tab-3" class="cs-tab text-left p-4 rounded-2xl border border-stone-200 dark:border-slate-800 bg-white dark:bg-slateCard hover:border-emerald-600/50 transition-all">
+            <div class="flex items-center justify-between font-mono text-[11px] text-slate-500 dark:text-slate-400 mb-1">
+              <span>CASE STUDY 04</span>
+              <span>TIER 1 DELIVERY</span>
+            </div>
+            <div class="font-bold text-sm text-slate-900 dark:text-white">Tier 1 Enterprise Turnaround (eNPS 25 → 70)</div>
+          </button>
+        </div>
+
+        <!-- Active Case Study Display Panel -->
+        <div id="case-study-viewport" class="rounded-3xl bg-white dark:bg-slateCard border border-stone-200 dark:border-slate-800 shadow-lg overflow-hidden">
+          <!-- Populated dynamically via JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. DOMAIN-FILTERABLE 20-YEAR CAREER TIMELINE -->
+    <section id="experience" class="py-16 sm:py-24 border-b border-stone-200 dark:border-slate-800">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
+          <div>
+            <span class="font-mono text-xs uppercase tracking-widest text-emerald-700 dark:text-emerald-400">20+ Years Leadership Progression</span>
+            <h2 class="font-serif text-3xl sm:text-4xl font-bold text-slate-900 dark:text-white mt-1">Career Experience Timeline</h2>
+          </div>
+
+          <!-- Domain Filter Controls (All, Media & Cloud, Telecom, Financial Services) -->
+          <div class="flex flex-wrap gap-2" role="group" aria-label="Filter experience by industry domain">
+            <button onclick="filterExperience('all')" id="exp-filter-all" class="exp-filter px-3.5 py-2 rounded-xl text-xs font-mono font-semibold bg-slate-900 dark:bg-emerald-600 text-white transition-all">
+              All (2006–2026)
+            </button>
+            <button onclick="filterExperience('media-cloud')" id="exp-filter-media-cloud" class="exp-filter px-3.5 py-2 rounded-xl text-xs font-mono font-medium bg-white dark:bg-slateCard border border-stone-300 dark:border-slate-700 text-slate-700 dark:text-slate-300 hover:border-emerald-600 transition-all">
+              Media &amp; Cloud
+            </button>
+            <button onclick="filterExperience('telecom')" id="exp-filter-telecom" class="exp-filter px-3.5 py-2 rounded-xl text-xs font-mono font-medium bg-white dark:bg-slateCard border border-stone-300 dark:border-slate-700 text-slate-700 dark:text-slate-300 hover:border-emerald-600 transition-all">
+              Telecom
+            </button>
+            <button onclick="filterExperience('financial-services')" id="exp-filter-financial-services" class="exp-filter px-3.5 py-2 rounded-xl text-xs font-mono font-medium bg-white dark:bg-slateCard border border-stone-300 dark:border-slate-700 text-slate-700 dark:text-slate-300 hover:border-emerald-600 transition-all">
+              Financial Services
+            </button>
+          </div>
+        </div>
+
+        <!-- Timeline Cards Container -->
+        <div id="experience-list" class="space-y-6 relative before:absolute before:inset-y-0 before:left-4 sm:before:left-6 before:w-0.5 before:bg-stone-300 dark:before:bg-slate-800">
+          <!-- Rendered by JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. CORE COMPETENCIES & TECHNICAL ECOSYSTEM MATRIX -->
+    <section id="capabilities" class="py-16 sm:py-24 border-b border-stone-200 dark:border-slate-800 bg-stoneSurface/60 dark:bg-slate-950/30">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="mb-10">
+          <span class="font-mono text-xs uppercase tracking-widest text-emerald-700 dark:text-emerald-400">Governance, Cloud &amp; Compliance Architecture</span>
+          <h2 class="font-serif text-3xl sm:text-4xl font-bold text-slate-900 dark:text-white mt-1">Core Competencies &amp; Technical Ecosystem</h2>
+          <p class="text-sm sm:text-base text-slate-600 dark:text-slate-400 mt-2 max-w-2xl">
+            Click any capability tag to highlight specific tooling, frameworks, and regulatory controls across your program delivery portfolio.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <!-- Quadrant 1: Program Governance & PMO -->
+          <div class="rounded-2xl bg-white dark:bg-slateCard border border-stone-200 dark:border-slate-800 p-6 shadow-sm">
+            <div class="flex items-center gap-3 mb-4">
+              <div class="w-10 h-10 rounded-xl bg-slate-900 dark:bg-emerald-500/15 border border-slate-800 dark:border-emerald-500/30 flex items-center justify-center text-white dark:text-emerald-400 font-mono font-bold text-sm">
+                01
+              </div>
+              <div>
+                <h3 class="font-bold text-lg text-slate-900 dark:text-white">Program Governance &amp; PMO</h3>
+                <p class="text-xs text-slate-500 dark:text-slate-400">Portfolio P&amp;L, Operating Cadences &amp; Delivery Rigour</p>
+              </div>
+            </div>
+            <div class="flex flex-wrap gap-2">
+              <span class="skill-pill">Portfolio &amp; Program Management ($10M+)</span>
+              <span class="skill-pill">P&amp;L Accountability (100% Margin)</span>
+              <span class="skill-pill">PMO Governance</span>
+              <span class="skill-pill">Workback Planning</span>
+              <span class="skill-pill">Cross-Team Dependency Mapping</span>
+              <span class="skill-pill">Jira (Advanced Roadmaps &amp; Dashboards)</span>
+              <span class="skill-pill">Linear</span>
+              <span class="skill-pill">Confluence</span>
+              <span class="skill-pill">ServiceNow</span>
+              <span class="skill-pill">MS Project &amp; Asana</span>
+              <span class="skill-pill">OKR Tracking</span>
+              <span class="skill-pill">Change Advisory Board (CAB)</span>
+            </div>
+          </div>
+
+          <!-- Quadrant 2: Cloud & AI-Native Automation -->
+          <div class="rounded-2xl bg-white dark:bg-slateCard border border-stone-200 dark:border-slate-800 p-6 shadow-sm">
+            <div class="flex items-center gap-3 mb-4">
+              <div class="w-10 h-10 rounded-xl bg-emerald-800 dark:bg-emerald-500/15 border border-emerald-700 dark:border-emerald-500/30 flex items-center justify-center text-white dark:text-emerald-400 font-mono font-bold text-sm">
+                02
+              </div>
+              <div>
+                <h3 class="font-bold text-lg text-slate-900 dark:text-white">Cloud &amp; AI-Native Automation</h3>
+                <p class="text-xs text-slate-500 dark:text-slate-400">Multi-Cloud Migrations, MCP Servers &amp; Python Tooling</p>
+              </div>
+            </div>
+            <div class="flex flex-wrap gap-2">
+              <span class="skill-pill">Amazon Web Services (AWS)</span>
+              <span class="skill-pill">Google Cloud Platform (GCP)</span>
+              <span class="skill-pill">Microsoft Azure</span>
+              <span class="skill-pill">Model Context Protocol (MCP) Servers</span>
+              <span class="skill-pill">Python Automation</span>
+              <span class="skill-pill">Automated Root-Cause Analysis (RCA)</span>
+              <span class="skill-pill">Generative AI Workflows</span>
+              <span class="skill-pill">Zero-Downtime Cloud Cutovers</span>
+              <span class="skill-pill">Infrastructure Modernization</span>
+            </div>
+          </div>
+
+          <!-- Quadrant 3: Observability & FinOps -->
+          <div class="rounded-2xl bg-white dark:bg-slateCard border border-stone-200 dark:border-slate-800 p-6 shadow-sm">
+            <div class="flex items-center gap-3 mb-4">
+              <div class="w-10 h-10 rounded-xl bg-amber-700 dark:bg-amber-500/15 border border-amber-600 dark:border-amber-500/30 flex items-center justify-center text-white dark:text-amber-400 font-mono font-bold text-sm">
+                03
+              </div>
+              <div>
+                <h3 class="font-bold text-lg text-slate-900 dark:text-white">Observability &amp; FinOps</h3>
+                <p class="text-xs text-slate-500 dark:text-slate-400">24x7 Telemetry, Anomaly Detection &amp; Cloud Unit Economics</p>
+              </div>
+            </div>
+            <div class="flex flex-wrap gap-2">
+              <span class="skill-pill">Centralized AWS/GCP FinOps Platform</span>
+              <span class="skill-pill">Automated Spend Anomaly Detection</span>
+              <span class="skill-pill">SKU Run-Rate Governance ($1.2M Savings)</span>
+              <span class="skill-pill">New Relic</span>
+              <span class="skill-pill">Datazoom</span>
+              <span class="skill-pill">Grafana</span>
+              <span class="skill-pill">Prometheus</span>
+              <span class="skill-pill">24x7 Global Service Operations</span>
+              <span class="skill-pill">99.9%+ Availability SLA</span>
+            </div>
+          </div>
+
+          <!-- Quadrant 4: Compliance & Service Management -->
+          <div class="rounded-2xl bg-white dark:bg-slateCard border border-stone-200 dark:border-slate-800 p-6 shadow-sm">
+            <div class="flex items-center gap-3 mb-4">
+              <div class="w-10 h-10 rounded-xl bg-slate-900 dark:bg-emerald-500/15 border border-slate-800 dark:border-emerald-500/30 flex items-center justify-center text-white dark:text-emerald-400 font-mono font-bold text-sm">
+                04
+              </div>
+              <div>
+                <h3 class="font-bold text-lg text-slate-900 dark:text-white">Compliance &amp; Service Management</h3>
+                <p class="text-xs text-slate-500 dark:text-slate-400">Regulatory Audits, Vendor SLAs &amp; Executive Escalations</p>
+              </div>
+            </div>
+            <div class="flex flex-wrap gap-2">
+              <span class="skill-pill">SOC 2 Compliance</span>
+              <span class="skill-pill">ISO 27001</span>
+              <span class="skill-pill">GDPR</span>
+              <span class="skill-pill">OSFI Banking Controls</span>
+              <span class="skill-pill">Payments Canada Standards</span>
+              <span class="skill-pill">Vendor &amp; MSP Governance</span>
+              <span class="skill-pill">Contract &amp; SLA Management</span>
+              <span class="skill-pill">P1 Incident Management (&lt;20m MTTR)</span>
+              <span class="skill-pill">Tier 1 Executive Escalation Ownership</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. EDUCATION, CREDENTIALS & CLEAN EXECUTIVE CONTACT -->
+    <section id="credentials" class="py-16 sm:py-24">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+          <!-- Education & Credentials -->
+          <div class="lg:col-span-7 space-y-6">
+            <div>
+              <span class="font-mono text-xs uppercase tracking-widest text-emerald-700 dark:text-emerald-400">Academic &amp; Professional Pedigree</span>
+              <h2 class="font-serif text-3xl font-bold text-slate-900 dark:text-white mt-1">Education &amp; Credentials</h2>
+            </div>
+
+            <div class="space-y-4">
+              <!-- Google AI Certificate -->
+              <div class="rounded-2xl bg-white dark:bg-slateCard border border-stone-200 dark:border-slate-800 p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4 shadow-sm">
+                <div class="space-y-1">
+                  <div class="inline-flex items-center gap-2 font-mono text-xs text-emerald-700 dark:text-emerald-400">
+                    <span>VERIFIED CREDENTIAL</span>
+                  </div>
+                  <h3 class="font-bold text-lg text-slate-900 dark:text-white">Google AI Professional Certificate</h3>
+                  <p class="text-sm text-slate-600 dark:text-slate-400">Google / Coursera • Applied Generative AI, Prompt Engineering &amp; AI-Native Operations</p>
+                </div>
+                <a href="https://www.credly.com/users/samad-khan.1a1c46ec" target="_blank" rel="noopener noreferrer" class="shrink-0 inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-emerald-900/5 dark:bg-emerald-500/10 border border-emerald-700/25 dark:border-emerald-500/30 hover:bg-emerald-900/10 text-emerald-800 dark:text-emerald-300 text-xs font-mono font-semibold transition-all">
+                  <span>Verify on Credly</span>
+                  <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
+                </a>
+              </div>
+
+              <!-- Bachelor of Computer Applications -->
+              <div class="rounded-2xl bg-white dark:bg-slateCard border border-stone-200 dark:border-slate-800 p-5 shadow-sm">
+                <div class="font-mono text-xs text-amber-700 dark:text-amber-400 mb-1">BACHELOR'S DEGREE</div>
+                <h3 class="font-bold text-lg text-slate-900 dark:text-white">Bachelor of Computer Applications (BCA)</h3>
+                <p class="text-sm text-slate-600 dark:text-slate-400">Osmania University • Computer Science, Database Systems &amp; Software Engineering</p>
+              </div>
+
+              <!-- Agile / Scrum & ITIL -->
+              <div class="rounded-2xl bg-white dark:bg-slateCard border border-stone-200 dark:border-slate-800 p-5 shadow-sm">
+                <div class="font-mono text-xs text-emerald-700 dark:text-emerald-400 mb-1">DELIVERY &amp; SERVICE MANAGEMENT</div>
+                <h3 class="font-bold text-lg text-slate-900 dark:text-white">Agile / Scrum &amp; ITIL Service Management</h3>
+                <p class="text-sm text-slate-600 dark:text-slate-400">Workback Planning, Sprint Cadences, First-Responder Incident Triage, Problem Management &amp; Retrospective Facilitation</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Clean Contact & Executive Footer Card (Email, LinkedIn, Location — NO Phone, NO Resume Download) -->
+          <div id="contact" class="lg:col-span-5">
+            <div class="rounded-3xl bg-slate-900 text-white border border-slate-800 p-7 shadow-xl space-y-6">
+              <div>
+                <span class="font-mono text-xs uppercase tracking-widest text-emerald-400">Executive Inquiries</span>
+                <h3 class="font-serif text-2xl font-bold mt-1">Connect with Samad Khan</h3>
+                <p class="text-sm text-slate-300 mt-2 leading-relaxed">
+                  Open to <strong class="text-white">Director of Technical Program Management</strong> and <strong class="text-white">Director of Enterprise Technology Delivery</strong> leadership mandates in Toronto, Hybrid, or Remote-First organizations.
+                </p>
+              </div>
+
+              <div class="space-y-3 text-sm font-mono">
+                <div class="flex items-center justify-between p-3.5 rounded-xl bg-white/5 border border-white/10">
+                  <span class="text-slate-400">Location</span>
+                  <span class="text-white font-semibold">Toronto, ON, Canada</span>
+                </div>
+
+                <div class="flex items-center justify-between gap-2 p-3.5 rounded-xl bg-white/5 border border-white/10">
+                  <span class="text-slate-400">Email</span>
+                  <div class="flex items-center gap-2">
+                    <a href="mailto:samadkhan4u@gmail.com" class="text-emerald-300 hover:underline">samadkhan4u@gmail.com</a>
+                    <button onclick="copyEmailAddress()" class="px-2 py-0.5 rounded bg-white/10 hover:bg-white/20 text-[11px] text-white transition-colors">
+                      Copy
+                    </button>
+                  </div>
+                </div>
+
+                <div class="flex items-center justify-between p-3.5 rounded-xl bg-white/5 border border-white/10">
+                  <span class="text-slate-400">LinkedIn</span>
+                  <a href="https://linkedin.com/in/khansamad" target="_blank" rel="noopener noreferrer" class="text-amber-300 hover:underline">linkedin.com/in/khansamad</a>
+                </div>
+              </div>
+
+              <div class="flex flex-col sm:flex-row gap-3 pt-2">
+                <button onclick="openContactModal()" class="flex-1 py-3 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-semibold text-sm transition-all text-center">
+                  View Printable Executive Brief
+                </button>
+                <button onclick="copyContactSummary()" class="py-3 px-4 rounded-xl bg-white/10 hover:bg-white/15 border border-white/15 text-white font-mono text-xs font-semibold transition-all">
+                  Copy Contact Info
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Clean Executive Footer (Email, LinkedIn, Toronto ON — No Phone Number, No Downloadable Resume Link) -->
+  <footer class="border-t border-stone-200 dark:border-slate-800 py-8 bg-stoneSurface/40 dark:bg-slate-950/40 text-xs text-slate-600 dark:text-slate-400">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4">
+      <div class="font-mono">
+        © 2026 Samad Khan • Director of Technical Program Management &amp; Enterprise Delivery
+      </div>
+      <div class="flex flex-wrap items-center gap-4 font-mono">
+        <span>Toronto, ON, Canada</span>
+        <span>•</span>
+        <a href="mailto:samadkhan4u@gmail.com" class="hover:text-emerald-700 dark:hover:text-emerald-400 transition-colors">samadkhan4u@gmail.com</a>
+        <span>•</span>
+        <a href="https://linkedin.com/in/khansamad" target="_blank" rel="noopener noreferrer" class="hover:text-emerald-700 dark:hover:text-emerald-400 transition-colors">linkedin.com/in/khansamad</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Printable Executive Brief Modal (Zero Phone Number, Zero Downloadable Resume Link) -->
+  <div id="executive-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/75 backdrop-blur-sm p-4">
+    <div class="bg-white dark:bg-slateCard border border-stone-200 dark:border-slate-700 rounded-3xl max-w-3xl w-full max-h-[90vh] overflow-y-auto shadow-2xl p-6 sm:p-8 space-y-6">
+      <div class="flex items-start justify-between border-b border-stone-200 dark:border-slate-800 pb-4">
+        <div>
+          <span class="font-mono text-xs text-emerald-700 dark:text-emerald-400 uppercase tracking-wider">Executive One-Pager &amp; Leadership Brief</span>
+          <h3 class="font-serif text-2xl font-bold text-slate-900 dark:text-white mt-0.5">Samad Khan — Director of Technical Program Management</h3>
+          <p class="text-xs font-mono text-slate-500 dark:text-slate-400 mt-1">Toronto, ON, Canada • samadkhan4u@gmail.com • linkedin.com/in/khansamad</p>
+        </div>
+        <button onclick="closeContactModal()" class="p-2 rounded-xl bg-stone-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:text-emerald-600">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+
+      <div id="printable-brief" class="space-y-4 text-sm text-slate-700 dark:text-slate-300 leading-relaxed">
+        <p>
+          <strong class="text-slate-900 dark:text-white">Executive Summary:</strong> Director of Technical Program Management &amp; Enterprise Delivery with 20+ years of experience directing enterprise technology initiatives across financial services, telecommunications, and digital media. Proven track record managing multi-million-dollar programs ($10M+ combined value, 100% margin adherence), building global 27-member technical organizations (90 Team eNPS), and leading zero-downtime cloud migrations and AI-native operational automation.
+        </p>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 font-mono text-xs">
+          <div class="p-3.5 rounded-xl bg-stoneSurface dark:bg-slate-900 border border-stone-200 dark:border-slate-800">
+            <strong class="text-emerald-800 dark:text-emerald-400 block mb-1">PORTFOLIO &amp; P&amp;L GOVERNANCE</strong>
+            $10M+ across 12 concurrent programs with 100% margin adherence.
+          </div>
+          <div class="p-3.5 rounded-xl bg-stoneSurface dark:bg-slate-900 border border-stone-200 dark:border-slate-800">
+            <strong class="text-amber-800 dark:text-amber-400 block mb-1">CLOUD TRANSFORMATION</strong>
+            ~2M subscribers migrated to AWS &amp; GCP with zero unplanned downtime.
+          </div>
+          <div class="p-3.5 rounded-xl bg-stoneSurface dark:bg-slate-900 border border-stone-200 dark:border-slate-800">
+            <strong class="text-emerald-800 dark:text-emerald-400 block mb-1">FINOPS &amp; AI-NATIVE OPS</strong>
+            $1.2M annual savings; -40% SOC effort via custom AWS/GCP MCP server.
+          </div>
+          <div class="p-3.5 rounded-xl bg-stoneSurface dark:bg-slate-900 border border-stone-200 dark:border-slate-800">
+            <strong class="text-amber-800 dark:text-amber-400 block mb-1">RELIABILITY &amp; ORG LEADERSHIP</strong>
+            P1 MTTR &lt;20m (-60%); 99%+ change success; 90 Team eNPS; 25→70 Client eNPS.
+          </div>
+        </div>
+
+        <div>
+          <strong class="text-slate-900 dark:text-white block mb-1.5">Career Leadership Highlights:</strong>
+          <ul class="list-disc pl-5 space-y-1.5 text-xs sm:text-sm">
+            <li><strong>Quickplay Media (2020–2026):</strong> Director &amp; Associate Director, Infrastructure &amp; Operations — Directed 12 concurrent programs ($10M+ value), built a 27-member global technical org across 3 time zones (90 Team eNPS), and maintained 99.9%+ availability across 270+ live channels.</li>
+            <li><strong>AT&amp;T (2014–2020):</strong> Infrastructure Program Leader — Directed multi-year enterprise network modernization; automated manual handoffs and release checklists, cutting cycle effort by 70%.</li>
+            <li><strong>Tata Consultancy Services – BMO (2013–2014):</strong> Delivery Lead — Led Online Business Banking technology delivery under OSFI banking controls and internal audit standards.</li>
+            <li><strong>Davis + Henderson &amp; Polaris Software Labs (2006–2013):</strong> QA Lead / VBA Developer — Directed QA verification for Payments Canada clearing systems and led 20+ QA analysts for TD Bank (TD TOP).</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="flex flex-wrap items-center justify-end gap-3 pt-4 border-t border-stone-200 dark:border-slate-800">
+        <button onclick="copyExecutiveBrief()" class="px-4 py-2.5 rounded-xl bg-stone-100 dark:bg-slate-800 hover:bg-stone-200 dark:hover:bg-slate-700 text-slate-900 dark:text-white text-xs font-mono font-semibold transition-colors">
+          Copy Executive Brief Text
+        </button>
+        <button onclick="window.print()" class="px-4 py-2.5 rounded-xl bg-slate-900 dark:bg-emerald-600 hover:bg-slate-800 dark:hover:bg-emerald-500 text-white text-xs font-semibold transition-colors">
+          Print / Save Executive Brief
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Application Logic & Structured Data -->
+  <script>
+    // Four Comprehensive Executive Case Studies aligned to Samad Khan's Director of TPM / Delivery Mandate
+    const caseStudiesData = [
+      {
+        id: "cs-01",
+        tag: "CASE STUDY 01 • ENTERPRISE CLOUD TRANSFORMATION",
+        org: "Quickplay Media (2021 – 2026)",
+        title: "Zero-Downtime Cloud Migration of ~2 Million Active Subscribers (AWS & GCP)",
+        metrics: [
+          { label: "Subscribers Migrated", value: "~2.0M" },
+          { label: "Unplanned Downtime", value: "0 Mins" },
+          { label: "Live Channels Supported", value: "270+" },
+          { label: "Platform Availability", value: "99.9%+" }
+        ],
+        context: "Enterprise digital media platforms supporting 270+ live broadcast channels required migrating approximately 2 million active subscriber accounts—spanning critical billing, personalization, and real-time data pipelines—from legacy infrastructure to multi-cloud AWS and GCP environments without disrupting 24x7 live customer operations.",
+        architectureAndExecution: [
+          "Directed end-to-end workback plans, cross-team dependency maps, and readiness gates across 50+ microservices, cloud infrastructure, networking, and security teams.",
+          "Instituted formal operational readiness checkpoints, rehearsal game-days, deterministic cutover runbooks, and automated rollback procedures.",
+          "Replaced manual status check-ins with live Jira/Linear delivery dashboards, giving engineering leads and client executives real-time visibility into critical-path blockers.",
+          "Embedded SOC 2, ISO 27001, and GDPR compliance controls directly into CI/CD and release governance workflows."
+        ],
+        outcomes: [
+          "Completed migration of ~2 million active subscriber accounts and supporting data pipelines to AWS and GCP with zero unplanned downtime.",
+          "Maintained 99.9%+ platform availability under high-volume live streaming workloads across 270+ channels.",
+          "Eliminated post-launch operational defects through standardized service acceptance and cutover readiness gates."
+        ]
+      },
+      {
+        id: "cs-02",
+        tag: "CASE STUDY 02 • AI-NATIVE OPERATIONS & RELIABILITY",
+        org: "Quickplay Media (2021 – 2026)",
+        title: "Custom AWS/GCP Model Context Protocol (MCP) Server & Automated RCA",
+        metrics: [
+          { label: "SOC Manual Effort", value: "-40%" },
+          { label: "P1 Incident MTTR", value: "<20 Mins (-60%)" },
+          { label: "Change Success Rate", value: "99%+ (+30 pts)" },
+          { label: "Global Org Coverage", value: "24x7 (3 Zones)" }
+        ],
+        context: "Scaling 50+ applications across multi-cloud AWS and GCP environments created reactive incident triage bottlenecks and manual root-cause analysis overhead across a 24x7 global operations organization operating across three time zones.",
+        architectureAndExecution: [
+          "Architected and deployed a custom Model Context Protocol (MCP) server integrated across AWS and GCP telemetry (New Relic, Datazoom, Grafana, Prometheus) to identify infrastructure and service bottlenecks prior to customer impact.",
+          "Automated first-line Root-Cause Analysis (RCA) reporting for engineering leads, accelerating fault isolation during live operational events.",
+          "Restructured the first-responder incident triage rota and tightened Change Advisory Board (CAB) release governance across engineering and operations teams.",
+          "Mentored a 27-member global technical organization (DevSecOps, Infrastructure, Networking, Security, and Service Operations) on AI-native operational workflows."
+        ],
+        outcomes: [
+          "Reduced manual Security & Service Operations Center (SOC) triage effort by 40% via MCP-driven automated bottleneck detection and RCA.",
+          "Cut P1 critical incident resolution time by 60% to under 20 minutes.",
+          "Elevated overall change success rates by 30 percentage points to 99%+ while achieving an org-high Team eNPS of 90."
+        ]
+      },
+      {
+        id: "cs-03",
+        tag: "CASE STUDY 03 • ENTERPRISE FINOPS & VENDOR GOVERNANCE",
+        org: "Quickplay Media (2020 – 2026)",
+        title: "Enterprise FinOps Governance & $1.2M Annual Cloud & Vendor Optimization",
+        metrics: [
+          { label: "Annual Cloud Savings", value: "$1.2M / yr" },
+          { label: "Portfolio Governed", value: "$10M+ (12 Programs)" },
+          { label: "Margin Adherence", value: "100%" },
+          { label: "Multi-Cloud Scope", value: "AWS + GCP" }
+        ],
+        context: "Rapid multi-cloud expansion and external managed service provider (MSP) dependencies required centralized financial telemetry, unit-cost accountability, and strict vendor SLA governance across a $10M+ concurrent program portfolio.",
+        architectureAndExecution: [
+          "Built and deployed a centralized FinOps platform across AWS and GCP to track daily cloud spend, SKU-level cost distribution, and run-rate trajectories.",
+          "Implemented automated spend anomaly detection rules to alert engineering and finance leaders before budget thresholds were breached.",
+          "Audited external vendor deliverables and renegotiated managed service provider (MSP) contracts to enforce strict operational SLAs.",
+          "Maintained rigorous program financial oversight, resource planning, and estimation governance across 12 concurrent technical programs."
+        ],
+        outcomes: [
+          "Delivered approximately $1.2M in recurring annual savings through FinOps anomaly governance and MSP contract restructuring.",
+          "Maintained 100% margin adherence across 12 concurrent technical programs exceeding $10M in combined project value.",
+          "Established predictable cloud unit economics and transparent executive P&L reporting from estimation through steady-state operations."
+        ]
+      },
+      {
+        id: "cs-04",
+        tag: "CASE STUDY 04 • TIER 1 CLIENT TURNAROUND & REGULATED DELIVERY",
+        org: "Quickplay Media • AT&T • TCS (BMO) • TD Bank",
+        title: "Tier 1 Enterprise Delivery & Executive Escalation Turnaround",
+        metrics: [
+          { label: "Customer eNPS Lift", value: "25 → 70 (+45)" },
+          { label: "Enterprise Clients", value: "11+ Tier 1" },
+          { label: "AT&T Cycle Effort", value: "-70%" },
+          { label: "Audit & Regulatory", value: "100% Pass" }
+        ],
+        context: "Onboarding and stabilizing 11+ Tier 1 enterprise media customers—alongside 14+ years leading mission-critical delivery programs for AT&T, BMO Online Business Banking, TD Bank, and Payments Canada—demanded executive escalation ownership and disciplined release governance.",
+        architectureAndExecution: [
+          "Served as the primary technical escalation point for Tier 1 customer executives during critical incidents—coordinating engineering, operations, and external stakeholders around clear remediation plans.",
+          "Standardized client intake scoping, trade-off analysis, and go-live stabilization governance across 11+ enterprise customer implementations.",
+          "At AT&T (2014–2020): Directed multi-year enterprise network modernization roadmaps and automated release checklists, cutting cycle effort by 70%.",
+          "At TCS/BMO, Davis + Henderson, and Polaris/TD Bank (2006–2014): Led Online Business Banking delivery and national payment clearing verification under OSFI, Payments Canada, and internal audit controls."
+        ],
+        outcomes: [
+          "Improved Tier 1 Customer eNPS from 25 to 70 across 11+ enterprise accounts.",
+          "Reduced AT&T infrastructure delivery cycle effort by 70% while improving cross-team release consistency.",
+          "Delivered 100% compliance across OSFI, Payments Canada, SOC 2, ISO 27001, and GDPR audits."
+        ]
+      }
+    ];
+
+    // Structured 20-Year Experience Timeline Data (Filterable by: all, media-cloud, telecom, financial-services)
+    const experienceData = [
+      {
+        period: "2021 – 2026",
+        role: "Director, Infrastructure & Operations",
+        company: "Quickplay Media",
+        location: "Toronto, ON",
+        domains: ["media-cloud"],
+        badge: "Media & Cloud • Executive Leadership",
+        highlights: [
+          "Directed 12 concurrent technical programs exceeding $10M in combined project value, maintaining 100% margin adherence through financial oversight, resource planning, and governance from estimation through production.",
+          "Built and led a 27-member global technical organization spanning DevSecOps, infrastructure, networking, security, and 24x7 service operations across 3 time zones supporting 50+ applications; achieved an org-high Team eNPS of 90.",
+          "Led zero-downtime cloud migration of ~2 million active subscribers across billing, personalization, and data platforms to AWS and GCP, sustaining 99.9%+ availability across 270+ live channels.",
+          "Managed onboarding and executive escalations for 11+ Tier 1 enterprise customers, improving Customer eNPS from 25 to 70.",
+          "Built a centralized AWS/GCP FinOps platform delivering ~$1.2M in annual savings, and deployed a custom AWS/GCP MCP server that cut manual SOC effort by 40%, reduced P1 resolution time by 60% (<20 mins), and raised change success rates to 99%+."
+        ]
+      },
+      {
+        period: "2020 – 2021",
+        role: "Associate Director, Infrastructure & Operations",
+        company: "Quickplay Media",
+        location: "Toronto, ON",
+        domains: ["media-cloud"],
+        badge: "Media & Cloud • Program Governance",
+        highlights: [
+          "Managed delivery across 5 concurrent digital workstreams and 50+ business applications, resolving cross-team dependencies across infrastructure, security, and application engineering.",
+          "Introduced formal operational readiness checkpoints, cutover runbooks, and rollback procedures that eliminated post-launch operational defects.",
+          "Audited external vendor deliverables and renegotiated managed service provider (MSP) contracts to enforce strict SLAs and secure recurring cost efficiencies."
+        ]
+      },
+      {
+        period: "2014 – 2020",
+        role: "Infrastructure Program Leader",
+        company: "AT&T",
+        location: "North America",
+        domains: ["telecom"],
+        badge: "Telecom • Enterprise Modernization",
+        highlights: [
+          "Directed multi-year enterprise infrastructure modernization initiatives across distributed network systems, translating long-term business objectives into structured technical programs and sequenced roadmaps.",
+          "Collaborated with engineering teams to automate manual handoffs and release checklists, reducing delivery cycle effort by 70% and improving release consistency.",
+          "Maintained cross-functional alignment across network architecture, information security, systems engineering, and third-party vendors."
+        ]
+      },
+      {
+        period: "2013 – 2014",
+        role: "Delivery Lead (Client: BMO – Online Business Banking)",
+        company: "Tata Consultancy Services",
+        location: "Toronto, ON",
+        domains: ["financial-services"],
+        badge: "Financial Services • Tier 1 Banking",
+        highlights: [
+          "Led technology delivery workstreams for BMO's Online Business Banking platform, connecting commercial banking customer requirements with back-end financial transaction systems.",
+          "Managed release readiness, dependency mapping, and delivery controls in alignment with Canadian banking requirements (OSFI) and internal audit expectations."
+        ]
+      },
+      {
+        period: "2010 – 2013",
+        role: "QA Lead — Payments & Cheque-Processing Systems",
+        company: "Davis + Henderson",
+        location: "Toronto, ON",
+        domains: ["financial-services"],
+        badge: "Financial Services • Payments Infrastructure",
+        highlights: [
+          "Led quality assurance and verification workstreams for national payment clearing and cheque-processing systems supporting high-volume transactions across Canadian chartered banks.",
+          "Met 100% of Payments Canada regulatory standards by establishing rigorous defect tracking processes, testing workflows, and traceability records."
+        ]
+      },
+      {
+        period: "2006 – 2010",
+        role: "QA Lead (Client: TD Bank) & VBA Developer (Client: GE Water)",
+        company: "Polaris Software Labs",
+        location: "Toronto & Global Delivery",
+        domains: ["financial-services"],
+        badge: "Financial Services & Enterprise Delivery",
+        highlights: [
+          "Led 20+ QA analysts on the TD Bank TD TOP program (2007–2010), overseeing test planning, execution, defect tracking, stakeholder coordination, and executive QA sign-off.",
+          "Developed a vendor data management database for GE Water (2006–2007) improving document management productivity by 70%+, earning recognition from the CEO of Polaris Americas."
+        ]
+      }
+    ];
+
+    let activeCaseStudyIndex = 0;
+    let isEditMode = false;
+
+    // Initialize Skill Pill Styling & Interactive Click Feedback
+    function initSkillPills() {
+      const pills = document.querySelectorAll('.skill-pill');
+      pills.forEach(pill => {
+        pill.className = "skill-pill cursor-pointer px-3 py-1.5 rounded-lg text-xs font-mono bg-stoneSurface dark:bg-slate-900 border border-stone-200 dark:border-slate-800 text-slate-700 dark:text-slate-300 hover:border-emerald-600 hover:text-emerald-800 dark:hover:text-emerald-300 transition-all select-none";
+        pill.addEventListener('click', () => {
+          pill.classList.toggle('!border-emerald-600');
+          pill.classList.toggle('!bg-emerald-500/15');
+          pill.classList.toggle('!text-emerald-900');
+          pill.classList.toggle('dark:!text-emerald-300');
+        });
+      });
+    }
+
+    // Render Selected Case Study
+    function selectCaseStudy(index) {
+      activeCaseStudyIndex = index;
+
+      document.querySelectorAll('.cs-tab').forEach((tab, idx) => {
+        if (idx === index) {
+          tab.className = "cs-tab text-left p-4 rounded-2xl border-2 border-emerald-700 dark:border-emerald-500 bg-white dark:bg-slateCard shadow-sm transition-all";
+          tab.querySelector('div:first-child').className = "flex items-center justify-between font-mono text-[11px] text-emerald-700 dark:text-emerald-400 mb-1";
+        } else {
+          tab.className = "cs-tab text-left p-4 rounded-2xl border border-stone-200 dark:border-slate-800 bg-white dark:bg-slateCard hover:border-emerald-600/50 transition-all";
+          tab.querySelector('div:first-child').className = "flex items-center justify-between font-mono text-[11px] text-slate-500 dark:text-slate-400 mb-1";
+        }
+      });
+
+      const cs = caseStudiesData[index];
+      const viewport = document.getElementById('case-study-viewport');
+      const editableAttr = isEditMode ? 'contenteditable="true"' : '';
+      const editRing = isEditMode ? 'ring-1 ring-amber-500/60 rounded-lg p-1.5 bg-amber-500/5' : '';
+
+      viewport.innerHTML = `
+        <div class="p-6 sm:p-8 lg:p-10 space-y-8">
+          <!-- Header & Key KPI Strip -->
+          <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-6 border-b border-stone-200 dark:border-slate-800 pb-6">
+            <div class="space-y-2 max-w-3xl">
+              <div class="flex flex-wrap items-center gap-2 font-mono text-xs text-emerald-700 dark:text-emerald-400">
+                <span>${cs.tag}</span>
+                <span class="text-stone-400">•</span>
+                <span class="text-slate-600 dark:text-slate-300">${cs.org}</span>
+              </div>
+              <h3 ${editableAttr} onblur="updateCaseStudyField(${index}, 'title', this.innerText)" class="font-serif text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white ${editRing}">
+                ${cs.title}
+              </h3>
+            </div>
+
+            <div class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-2 gap-2.5 shrink-0">
+              ${cs.metrics.map(m => `
+                <div class="px-3.5 py-2.5 rounded-xl bg-stoneSurface dark:bg-slate-900/90 border border-stone-200 dark:border-slate-800">
+                  <div class="font-mono text-sm sm:text-base font-bold text-emerald-800 dark:text-emerald-400">${m.value}</div>
+                  <div class="text-[11px] text-slate-600 dark:text-slate-400">${m.label}</div>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+
+          <!-- STAR / Architecture Grid -->
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+            <!-- Situation / Context -->
+            <div class="lg:col-span-4 space-y-3">
+              <div class="inline-flex items-center gap-2 px-2.5 py-1 rounded-md bg-stoneSurface dark:bg-slate-800 font-mono text-xs font-semibold text-slate-800 dark:text-slate-200">
+                <span>01 / CONTEXT &amp; SCALE</span>
+              </div>
+              <p ${editableAttr} onblur="updateCaseStudyField(${index}, 'context', this.innerText)" class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed ${editRing}">
+                ${cs.context}
+              </p>
+            </div>
+
+            <!-- Action / Architecture & TPM Execution -->
+            <div class="lg:col-span-4 space-y-3">
+              <div class="inline-flex items-center gap-2 px-2.5 py-1 rounded-md bg-amber-500/10 border border-amber-600/20 font-mono text-xs font-semibold text-amber-900 dark:text-amber-300">
+                <span>02 / DIRECTOR EXECUTION &amp; GOVERNANCE</span>
+              </div>
+              <ul class="space-y-2.5 text-sm text-slate-600 dark:text-slate-300">
+                ${cs.architectureAndExecution.map((item, i) => `
+                  <li class="flex items-start gap-2.5">
+                    <span class="mt-2 w-1.5 h-1.5 rounded-full bg-amber-600 dark:bg-amber-400 shrink-0"></span>
+                    <span ${editableAttr} onblur="updateCaseStudyArray(${index}, 'architectureAndExecution', ${i}, this.innerText)" class="leading-relaxed ${editRing}">${item}</span>
+                  </li>
+                `).join('')}
+              </ul>
+            </div>
+
+            <!-- Result / Business Outcomes -->
+            <div class="lg:col-span-4 space-y-3">
+              <div class="inline-flex items-center gap-2 px-2.5 py-1 rounded-md bg-emerald-500/10 border border-emerald-600/20 font-mono text-xs font-semibold text-emerald-800 dark:text-emerald-300">
+                <span>03 / MEASURABLE OUTCOMES</span>
+              </div>
+              <ul class="space-y-2.5 text-sm text-slate-800 dark:text-slate-200">
+                ${cs.outcomes.map((item, i) => `
+                  <li class="flex items-start gap-2.5 p-2.5 rounded-xl bg-emerald-900/5 dark:bg-emerald-500/5 border border-emerald-700/15 dark:border-emerald-500/15">
+                    <svg class="w-4 h-4 text-emerald-700 dark:text-emerald-400 mt-0.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+                    <span ${editableAttr} onblur="updateCaseStudyArray(${index}, 'outcomes', ${i}, this.innerText)" class="leading-relaxed font-medium ${editRing}">${item}</span>
+                  </li>
+                `).join('')}
+              </ul>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    // Inline Editing State Handlers
+    function updateCaseStudyField(csIndex, field, value) {
+      caseStudiesData[csIndex][field] = value.trim();
+    }
+
+    function updateCaseStudyArray(csIndex, arrayName, itemIndex, value) {
+      caseStudiesData[csIndex][arrayName][itemIndex] = value.trim();
+    }
+
+    function toggleEditMode() {
+      isEditMode = !isEditMode;
+      const banner = document.getElementById('edit-banner');
+      const dot = document.getElementById('edit-dot');
+      const label = document.getElementById('edit-label');
+
+      if (isEditMode) {
+        banner.classList.remove('hidden');
+        dot.className = "w-2 h-2 rounded-full bg-amber-500 animate-ping";
+        label.innerText = "Review Mode: ON";
+        showToast("Author Review Mode enabled. Click any Case Study text to edit.");
+      } else {
+        banner.classList.add('hidden');
+        dot.className = "w-2 h-2 rounded-full bg-stone-400";
+        label.innerText = "Review Mode: Off";
+        showToast("Review Mode locked.");
+      }
+      selectCaseStudy(activeCaseStudyIndex);
+    }
+
+    // Render Experience Timeline with Domain Filter
+    function filterExperience(domain) {
+      document.querySelectorAll('.exp-filter').forEach(btn => {
+        if (btn.id === `exp-filter-${domain}`) {
+          btn.className = "exp-filter px-3.5 py-2 rounded-xl text-xs font-mono font-semibold bg-slate-900 dark:bg-emerald-600 text-white transition-all";
+        } else {
+          btn.className = "exp-filter px-3.5 py-2 rounded-xl text-xs font-mono font-medium bg-white dark:bg-slateCard border border-stone-300 dark:border-slate-700 text-slate-700 dark:text-slate-300 hover:border-emerald-600 transition-all";
+        }
+      });
+
+      const filtered = domain === 'all'
+        ? experienceData
+        : experienceData.filter(item => item.domains.includes(domain));
+
+      const container = document.getElementById('experience-list');
+      container.innerHTML = filtered.map(exp => `
+        <div class="relative pl-10 sm:pl-14">
+          <div class="absolute left-2.5 sm:left-4 top-6 w-3.5 h-3.5 rounded-full bg-emerald-700 dark:bg-emerald-500 ring-4 ring-ivory dark:ring-obsidian"></div>
+
+          <div class="rounded-2xl bg-white dark:bg-slateCard border border-stone-200 dark:border-slate-800 hover:border-emerald-600/50 p-6 shadow-sm transition-all">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-4 border-b border-stone-100 dark:border-slate-800">
+              <div>
+                <div class="flex flex-wrap items-center gap-2">
+                  <h3 class="text-lg sm:text-xl font-bold text-slate-900 dark:text-white">${exp.role}</h3>
+                  <span class="px-2.5 py-0.5 rounded-md bg-emerald-900/5 dark:bg-emerald-500/10 text-emerald-800 dark:text-emerald-300 font-mono text-[11px] font-semibold">
+                    ${exp.badge}
+                  </span>
+                </div>
+                <p class="text-sm font-semibold text-amber-800 dark:text-amber-400 mt-0.5">${exp.company} <span class="text-slate-500 dark:text-slate-400 font-normal">• ${exp.location}</span></p>
+              </div>
+              <div class="font-mono text-xs sm:text-sm font-bold px-3 py-1.5 rounded-lg bg-stoneSurface dark:bg-slate-900 text-slate-800 dark:text-slate-300 self-start sm:self-center">
+                ${exp.period}
+              </div>
+            </div>
+
+            <ul class="mt-4 space-y-2.5 text-sm text-slate-600 dark:text-slate-300">
+              ${exp.highlights.map(h => `
+                <li class="flex items-start gap-2.5">
+                  <span class="mt-2 w-1.5 h-1.5 rounded-full bg-emerald-700 dark:bg-emerald-400 shrink-0"></span>
+                  <span class="leading-relaxed">${h}</span>
+                </li>
+              `).join('')}
+            </ul>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    // Theme Toggle
+    function toggleTheme() {
+      const html = document.documentElement;
+      html.classList.toggle('dark');
+      const mode = html.classList.contains('dark') ? 'Dark Slate' : 'Warm Ivory';
+      showToast(`Switched to ${mode} theme`);
+    }
+
+    // Modal Controls
+    function openContactModal() {
+      const modal = document.getElementById('executive-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeContactModal() {
+      const modal = document.getElementById('executive-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    // Clipboard Utilities (iFrame safe using execCommand)
+    function copyTextToClipboard(text, successMsg) {
+      const textarea = document.createElement('textarea');
+      textarea.value = text;
+      textarea.style.position = 'fixed';
+      textarea.style.opacity = '0';
+      document.body.appendChild(textarea);
+      textarea.select();
+      try {
+        document.execCommand('copy');
+        showToast(successMsg);
+      } catch (err) {
+        showToast("Unable to copy automatically—please select text manually.");
+      }
+      document.body.removeChild(textarea);
+    }
+
+    function copyEmailAddress() {
+      copyTextToClipboard("samadkhan4u@gmail.com", "Email copied: samadkhan4u@gmail.com");
+    }
+
+    function copyContactSummary() {
+      const summary = `Samad Khan | Director of Technical Program Management & Enterprise Delivery\nToronto, ON, Canada | samadkhan4u@gmail.com\nLinkedIn: https://linkedin.com/in/khansamad\nCredly: https://www.credly.com/users/samad-khan.1a1c46ec`;
+      copyTextToClipboard(summary, "Executive contact details copied to clipboard!");
+    }
+
+    function copyExecutiveBrief() {
+      const briefText = document.getElementById('printable-brief').innerText;
+      copyTextToClipboard(briefText, "Executive brief copied to clipboard!");
+    }
+
+    function exportEditedCaseStudies() {
+      const formatted = caseStudiesData.map(cs => {
+        return `=== ${cs.title} (${cs.org}) ===\nCONTEXT: ${cs.context}\n\nEXECUTION:\n- ${cs.architectureAndExecution.join('\n- ')}\n\nOUTCOMES:\n- ${cs.outcomes.join('\n- ')}`;
+      }).join('\n\n----------------------------------------\n\n');
+      copyTextToClipboard(formatted, "All updated Case Studies copied to clipboard!");
+    }
+
+    // Toast Notification Helper
+    function showToast(message) {
+      const container = document.getElementById('toast-container');
+      const toast = document.createElement('div');
+      toast.className = "pointer-events-auto px-4 py-3 rounded-xl bg-slate-900 text-white border border-emerald-500/40 shadow-xl text-xs font-mono flex items-center gap-2 transition-all";
+      toast.innerHTML = `<span class="w-2 h-2 rounded-full bg-emerald-400"></span><span>${message}</span>`;
+      container.appendChild(toast);
+      setTimeout(() => {
+        toast.style.opacity = '0';
+        setTimeout(() => toast.remove(), 300);
+      }, 3200);
+    }
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') closeContactModal();
+    });
+
+    window.addEventListener('DOMContentLoaded', () => {
+      selectCaseStudy(0);
+      filterExperience('all');
+      initSkillPills();
+    });
+  </script>
+</body>
+</html>
